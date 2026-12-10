@@ -16,7 +16,13 @@ const formKey = c['form key'] || '';
   <div class="wrap">
     <h1 class="page-title">Contact</h1>
     <div class="grid contact">
-      {(
+      {/* The enquiry form appears once "Form key:" is filled in the contact doc. Until then, a short note points to email and phone. */}
+      {!formKey && (
+        <div class="enquiry contact-note">
+          <p class="contact-note-text">Please contact us by email or phone if you would like to discuss your project.</p>
+        </div>
+      )}
+      {formKey && (
         <form class="enquiry" id="enquiry" action="https://api.web3forms.com/submit" method="POST" novalidate data-demo={formKey ? undefined : ''}>
           <h2 class="h-section">Tell us about your project</h2>
           {formKey && <input type="hidden" name="access_key" value={formKey} />}

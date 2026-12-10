@@ -293,3 +293,6 @@ dialog.search::backdrop { background: rgb(255 255 255 / 0.25); }
 .foot-word { font-size: calc((min(100vw - 20px, 110rem) - 2 * var(--pad)) / 3.6); font-weight: 500; line-height: 0.8; letter-spacing: 0.3em; padding-top: clamp(2.5rem, 6vw, 5rem); white-space: nowrap; }
 .foot-word span { display: inline-block; margin-right: -0.3em; }
 @media (prefers-reduced-motion: reduce) { .top, .mark span, .index a, .index-title, .scale-letter, .peek { transition: none; } }
+/* Contact page without the form: one plain sentence pointing to email and phone. */
+.contact-note { align-content: start; }
+.contact-note-text { font-size: var(--t-xl, var(--t-l)); line-height: 1.25; letter-spacing: -0.01em; max-width: 24ch; text-wrap: balance; }
