@@ -35,7 +35,13 @@ export const isFolder = (f) => f.mimeType === FOLDER;
 export const usable = (f) => !f.name.startsWith('.') && (f.mimeType === GDOC || /^(image\/|text\/plain)/.test(f.mimeType));
 const byName = (a, b) => a.name.localeCompare(b.name);
 const named = (list, name) => list.find((f) => isFolder(f) && f.name.trim().toLowerCase() === name);
-export const files = (list) => list.filter((f) => !isFolder(f) && usable(f)).sort(byName);
+// When a folder holds both a Google Doc and a .txt file of the same name ("info" and "info.txt"),
+// the Google Doc is used and the .txt is ignored, so a doc can take over from an uploaded file.
+export const files = (list) => {
+  const kept = list.filter((f) => !isFolder(f) && usable(f));
+  const docs = new Set(kept.filter((f) => f.mimeType === GDOC).map((f) => localName(f).toLowerCase()));
+  return kept.filter((f) => f.mimeType === GDOC || !docs.has(f.name.toLowerCase())).sort(byName);
+};
 
 /** The folders that make up the site: { projectDirs, site (files), peopleDir }. Three requests. */
 export async function outline(fetchFn, key, rootId) {
