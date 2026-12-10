@@ -87,3 +87,14 @@ test('watcher: many folders are covered over several runs before the first look 
   assert.equal(await check(env, f), 'rebuild requested');
   assert.equal(hooks, 1);
 });
+
+test('a Google Doc wins over a .txt file of the same name in the same folder', async () => {
+  const { files } = await import('../scripts/drive.mjs');
+  const list = [
+    { id: 't', name: 'info.txt', mimeType: 'text/plain' },
+    { id: 'g', name: 'info', mimeType: 'application/vnd.google-apps.document' },
+    { id: 'o', name: 'notes.txt', mimeType: 'text/plain' },
+    { id: 'i', name: '01.jpg', mimeType: 'image/jpeg' },
+  ];
+  assert.deepEqual(files(list).map((f) => f.id).sort(), ['g', 'i', 'o']);
+});
