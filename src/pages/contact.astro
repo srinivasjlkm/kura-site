@@ -8,7 +8,7 @@ const rows = [
   c.email && ['Email', c.email, `mailto:${c.email}`, ''],
   c.phone && ['Phone', c.phone, `tel:${c.phone.replace(/[^+\d]/g, '')}`, ''],
   c.instagram && ['Instagram', linkText(c.instagram), link(c.instagram), ''],
-  c['old website'] && ['Previous website', linkText(c['old website']), link(c['old website']), ''],
+  c.website && ['Website', linkText(c.website), link(c.website), ''],
   c.linkedin && ['LinkedIn', c.linkedin, link(c.linkedin), ''],
 ].filter(Boolean);
 const formKey = c['form key'] || '';

@@ -42,7 +42,7 @@ const c = site.contact.fields;
       <p class="foot-links">
         {c.email && <a href={`mailto:${c.email}`}>{c.email}</a>}
         {c.instagram && <a href={fullUrl(c.instagram)} rel="noopener">{linkText(c.instagram)}</a>}
-        {c['old website'] && <a href={fullUrl(c['old website'])} rel="noopener">Previous website</a>}
+        {c.website && <a href={fullUrl(c.website)} rel="noopener">Website</a>}
       </p>
     </footer>
   </div>
