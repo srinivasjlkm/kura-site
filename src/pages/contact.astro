@@ -1,13 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site } from '../data/load.js';
+import { site, linkText } from '../data/load.js';
 const c = site.contact.fields;
 const link = (v) => (/^https?:\/\//.test(v) ? v : `https://${v}`);
 const rows = [
   c.address && ['Office', c.address, `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.address)}`, 'Open in Google Maps'],
   c.email && ['Email', c.email, `mailto:${c.email}`, ''],
   c.phone && ['Phone', c.phone, `tel:${c.phone.replace(/[^+\d]/g, '')}`, ''],
-  c.instagram && ['Instagram', c.instagram, link(c.instagram), ''],
+  c.instagram && ['Instagram', linkText(c.instagram), link(c.instagram), ''],
+  c['old website'] && ['Previous website', linkText(c['old website']), link(c['old website']), ''],
   c.linkedin && ['LinkedIn', c.linkedin, link(c.linkedin), ''],
 ].filter(Boolean);
 const formKey = c['form key'] || '';

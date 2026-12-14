@@ -1,7 +1,7 @@
 ---
 import '@fontsource-variable/jost';
 import '../styles/site.css';
-import { site, url } from '../data/load.js';
+import { site, url, linkText, fullUrl } from '../data/load.js';
 import Search from '../components/Search.astro';
 const { title, description = '', image, preload, home = false } = Astro.props;
 const full = title ? `${title} | Kura Design` : 'Kura Design | Architecture and design';
@@ -39,7 +39,11 @@ const c = site.contact.fields;
     <footer class="foot wrap">
       <p class="mark"><span>Kura</span><span>Design</span><span>Studio</span></p>
       <p>{c.address}</p>
-      <p>{c.email && <a href={`mailto:${c.email}`}>{c.email}</a>}</p>
+      <p class="foot-links">
+        {c.email && <a href={`mailto:${c.email}`}>{c.email}</a>}
+        {c.instagram && <a href={fullUrl(c.instagram)} rel="noopener">{linkText(c.instagram)}</a>}
+        {c['old website'] && <a href={fullUrl(c['old website'])} rel="noopener">Previous website</a>}
+      </p>
     </footer>
   </div>
   <Search />

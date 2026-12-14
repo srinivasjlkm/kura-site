@@ -296,3 +296,6 @@ dialog.search::backdrop { background: rgb(255 255 255 / 0.25); }
 /* Contact page without the form: one plain sentence pointing to email and phone. */
 .contact-note { align-content: start; }
 .contact-note-text { font-size: var(--t-xl, var(--t-l)); line-height: 1.25; letter-spacing: -0.01em; max-width: 24ch; text-wrap: balance; }
+
+/* Footer: email, Instagram and the previous website, one per line. */
+.foot-links { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; }
