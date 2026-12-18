@@ -7,7 +7,7 @@
   --muted: #6f6a6a;
   --line: #e4dfdd;
   --link: var(--red);
-  --t-s: 0.875rem; --t-m: 1rem; --t-l: 1.3125rem; --t-xl: clamp(1.75rem, 1.2rem + 2vw, 2.75rem); --t-xxl: clamp(2.5rem, 1.4rem + 4.6vw, 5rem);
+  --t-s: 0.875rem; --t-m: 1rem; --t-l: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem); --t-xl: clamp(1.75rem, 1.2rem + 2vw, 2.75rem); --t-xxl: clamp(2.5rem, 1.4rem + 4.6vw, 5rem);
   --gap: clamp(1rem, 0.6rem + 1.4vw, 2rem);
   --pad: clamp(1.25rem, 0.5rem + 3vw, 3.5rem);
   --space: clamp(4rem, 2.5rem + 6vw, 9rem);
@@ -299,3 +299,11 @@ dialog.search::backdrop { background: rgb(255 255 255 / 0.25); }
 
 /* Footer: email, Instagram and the previous website, one per line. */
 .foot-links { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; }
+
+/* Phones and tablets: every two-column block stacks into one column, so text never runs into its neighbour. */
+@media (max-width: 899px) {
+  .facts, .prose, .studio-text, .lead { grid-column: 1 / -1; }
+  .prose { margin-top: 2rem; max-width: none; }
+  .facts { grid-template-columns: minmax(5rem, 30%) 1fr; }
+  .facts dd { overflow-wrap: anywhere; }
+}
